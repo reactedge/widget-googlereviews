@@ -64,7 +64,7 @@ export const WidgetGooglereviews = ({ config }: Props) => {
             libraries={["places"]}
             onLoad={() => setMapsLoaded(true)}
         >
-            {data && <ReviewContent data={data} />}
+            {data && <ReviewContent data={data} layout={config.data.layout} />}
         </LoadScript>
     );
 };

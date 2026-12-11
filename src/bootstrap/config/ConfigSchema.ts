@@ -5,10 +5,15 @@ const TranslationsSchema = z.record(
     z.string()
 );
 
+const ReviewLayoutSchema = z.enum(['vertical', 'horizontal']);
+
+export type ReviewLayout = z.infer<typeof ReviewLayoutSchema>;
+
 export const WidgetConfigSchema = z.object({
     data: z.object({
         country: z.string().min(2).max(2),
-        title: z.string().min(1)
+        title: z.string().min(1),
+        layout: ReviewLayoutSchema.default('vertical')
     }),
     integration: z.object({
         requires: z.array(z.literal('googleMaps'))

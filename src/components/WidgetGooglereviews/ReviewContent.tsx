@@ -1,8 +1,6 @@
-type Review = {
-    author: string;
-    rating: number;
-    text: string;
-};
+import type { ReviewLayout } from "../../bootstrap/config/ConfigSchema.ts";
+import { ReviewCard, type Review } from "./ReviewContent/ReviewCard.tsx";
+import { ReviewSlider } from "./ReviewContent/ReviewSlider.tsx";
 
 export type PlacesData = {
     name: string;
@@ -11,11 +9,14 @@ export type PlacesData = {
     reviews: Review[];
 };
 
-function truncate(text: string, max = 180): string {
-    return text.length > max ? text.slice(0, max) + "..." : text;
-}
+type Props = {
+    data: PlacesData;
+    layout: ReviewLayout;
+};
 
-export function ReviewContent({ data }: { data: PlacesData }) {
+export function ReviewContent({ data, layout }: Props) {
+    const reviews = data.reviews.slice(0, 10);
+
     return (
         <>
             <header className="re-widget-reviews__header">
@@ -27,17 +28,15 @@ export function ReviewContent({ data }: { data: PlacesData }) {
                     <span>{data.rating} ({data.totalReviews} reviews)</span>
                 </p>
             </header>
-            <ul className="re-widget-reviews__list">
-                {data.reviews.slice(0, 10).map((review, index) => (
-                    <li key={index} className="re-widget-reviews__card">
-                        <strong className="re-widget-reviews__author">{review.author}</strong>
-                        <span className="re-widget-reviews__stars" aria-label={`Rating ${review.rating} out of 5`}>
-                            {"★".repeat(Math.round(review.rating))}
-                        </span>
-                        <p className="re-widget-reviews__text">{truncate(review.text)}</p>
-                    </li>
-                ))}
-            </ul>
+            {layout === "horizontal" ? (
+                reviews.length > 0 && <ReviewSlider reviews={reviews} />
+            ) : (
+                <ul className="re-widget-reviews__list">
+                    {reviews.map((review, index) => (
+                        <ReviewCard key={index} review={review} />
+                    ))}
+                </ul>
+            )}
         </>
     );
 }

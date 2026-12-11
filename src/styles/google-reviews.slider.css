@@ -1,0 +1,27 @@
+.re-widget-reviews__slider {
+    --review-slide-direction: -1;
+    overflow: hidden;
+}
+
+.re-widget-reviews__slider:dir(rtl) {
+    --review-slide-direction: 1;
+}
+
+.re-widget-reviews__track {
+    display: flex;
+    transform: translateX(calc(var(--review-slide-direction) * var(--review-slide-offset)));
+    transition: transform 0.3s ease;
+}
+
+.re-widget-reviews__track > .re-widget-reviews__card {
+    box-sizing: border-box;
+    flex: 0 0 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .re-widget-reviews__track {
+        transition: none;
+    }
+}

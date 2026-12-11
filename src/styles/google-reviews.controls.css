@@ -1,0 +1,25 @@
+.re-widget-reviews__controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 4px;
+}
+
+.re-widget-reviews__controls button {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 1px solid currentColor;
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.re-widget-reviews__controls:dir(rtl) button > span {
+    display: inline-block;
+    transform: scaleX(-1);
+}

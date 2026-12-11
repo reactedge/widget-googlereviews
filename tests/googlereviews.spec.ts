@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test('Google Reviews renders the business rating and reviews after Google Maps loads', async ({ page }) => {
+test.beforeEach(async ({ page }) => {
     await page.route(/^https:\/\/maps\.googleapis\.com\/maps\/api\/js\?/, route =>
         route.fulfill({
             contentType: 'text/javascript',
@@ -11,7 +11,10 @@ test('Google Reviews renders the business rating and reviews after Google Maps l
                             name: 'Example Business',
                             rating: 4.5,
                             user_ratings_total: 12,
-                            reviews: [{ author_name: 'Alex', rating: 5, text: 'Great service.' }]
+                            reviews: [
+                                { author_name: 'Alex', rating: 5, text: 'Great service.' },
+                                { author_name: 'Sam', rating: 4, text: 'Would use again.' }
+                            ]
                         }, 'OK');
                     }
                 }
@@ -20,11 +23,57 @@ test('Google Reviews renders the business rating and reviews after Google Maps l
             `
         })
     );
+});
+
+test('Google Reviews shows a vertical list when layout is omitted', async ({ page }) => {
+    await page.route('**/default.json', route => route.fulfill({
+        json: {
+            data: { country: 'gb', title: 'Business Reviews' },
+            integration: { requires: ['googleMaps'] }
+        }
+    }));
     await page.goto('/?reactedge_debug=eager');
 
     const widget = page.locator('googlereviews-widget');
     await expect(widget.getByRole('heading', { name: 'Business Reviews' })).toBeVisible();
     await expect(widget.getByText('Example Business', { exact: true })).toBeVisible();
     await expect(widget.getByText('4.5 (12 reviews)', { exact: true })).toBeVisible();
-    await expect(widget.getByRole('listitem').getByText('Great service.')).toBeVisible();
+    await expect(widget.getByRole('listitem')).toHaveCount(2);
+    await expect(widget.getByRole('list')).toHaveCSS('display', 'block');
+    await expect(widget.getByRole('button', { name: 'Next review' })).toHaveCount(0);
+});
+
+test('Google Reviews slides manually in horizontal layout and wraps at both ends', async ({ page }) => {
+    await page.route('**/default.json', route => route.fulfill({
+        json: {
+            data: { country: 'gb', title: 'Business Reviews', layout: 'horizontal' },
+            integration: { requires: ['googleMaps'] }
+        }
+    }));
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.clock.install();
+    await page.goto('/?reactedge_debug=eager');
+
+    const widget = page.locator('googlereviews-widget');
+    const previous = widget.getByRole('button', { name: 'Previous review' });
+    const next = widget.getByRole('button', { name: 'Next review' });
+    const first = widget.getByText('Great service.');
+    const second = widget.getByText('Would use again.');
+
+    await expect(first).toBeInViewport();
+    await expect(second).not.toBeInViewport();
+    await page.clock.fastForward(30_000);
+    await expect(widget.getByRole('status')).toHaveText('Review 1 of 2');
+
+    await previous.click();
+    await expect(second).toBeInViewport();
+    await expect(first).not.toBeInViewport();
+    await expect(widget.getByRole('listitem')).toHaveCount(1);
+
+    await next.press('Enter');
+    await expect(first).toBeInViewport();
+    await next.click();
+    await expect(second).toBeInViewport();
+    await next.click();
+    await expect(widget.getByRole('status')).toHaveText('Review 1 of 2');
 });
