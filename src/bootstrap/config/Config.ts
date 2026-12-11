@@ -7,6 +7,7 @@ import type {SchemaRuntimeConfig} from "./ConfigSchemaRuntime.ts"
 export interface GoogleReviewsDataConfig {
     title: string;
     layout: ReviewLayout;
+    showBusinessName: boolean;
 }
 
 /* -------------------- */

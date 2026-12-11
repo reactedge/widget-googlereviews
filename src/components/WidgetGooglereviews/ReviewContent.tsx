@@ -12,15 +12,18 @@ export type PlacesData = {
 type Props = {
     data: PlacesData;
     layout: ReviewLayout;
+    showBusinessName: boolean;
 };
 
-export function ReviewContent({ data, layout }: Props) {
+export function ReviewContent({ data, layout, showBusinessName }: Props) {
     const reviews = data.reviews.slice(0, 10);
 
     return (
         <>
             <header className="re-widget-reviews__header">
-                <strong className="re-widget-reviews__title">{data.name}</strong>
+                {showBusinessName && (
+                    <strong className="re-widget-reviews__title">{data.name}</strong>
+                )}
                 <p className="re-widget-reviews__rating">
                     <span className="re-widget-reviews__stars" aria-hidden="true">
                         {"★".repeat(Math.round(data.rating))}

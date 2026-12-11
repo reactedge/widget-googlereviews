@@ -46,7 +46,7 @@ test('Google Reviews shows a vertical list when layout is omitted', async ({ pag
 test('Google Reviews slides manually in horizontal layout and wraps at both ends', async ({ page }) => {
     await page.route('**/default.json', route => route.fulfill({
         json: {
-            data: { country: 'gb', title: 'Business Reviews', layout: 'horizontal' },
+            data: { country: 'gb', title: 'Business Reviews', layout: 'horizontal', showBusinessName: false },
             integration: { requires: ['googleMaps'] }
         }
     }));
@@ -61,6 +61,8 @@ test('Google Reviews slides manually in horizontal layout and wraps at both ends
     const second = widget.getByText('Would use again.');
 
     await expect(first).toBeInViewport();
+    await expect(widget.getByText('Example Business', { exact: true })).toHaveCount(0);
+    await expect(widget.getByText('4.5 (12 reviews)', { exact: true })).toBeVisible();
     await expect(second).not.toBeInViewport();
     await page.clock.fastForward(30_000);
     await expect(widget.getByRole('status')).toHaveText('Review 1 of 2');

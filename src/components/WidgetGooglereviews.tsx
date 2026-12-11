@@ -9,6 +9,7 @@ type Props = {
 };
 
 export const WidgetGooglereviews = ({ config }: Props) => {
+    const { layout, showBusinessName } = config.data;
     const [data, setData] = useState<PlacesData | null>(null);
     const { googleMapsApiKey } = useSystemState()
     const [mapsLoaded, setMapsLoaded] = useState(false)
@@ -64,7 +65,7 @@ export const WidgetGooglereviews = ({ config }: Props) => {
             libraries={["places"]}
             onLoad={() => setMapsLoaded(true)}
         >
-            {data && <ReviewContent data={data} layout={config.data.layout} />}
+            {data && <ReviewContent data={data} layout={layout} showBusinessName={showBusinessName} />}
         </LoadScript>
     );
 };
