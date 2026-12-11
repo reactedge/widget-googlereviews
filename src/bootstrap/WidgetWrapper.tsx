@@ -3,6 +3,7 @@ import {readWidgetConfig} from "./config/Config.ts";
 import {SystemStateProvider} from "../state/System/SystemStateProvider.tsx";
 import {TranslationStateProvider} from "../state/Translation/TranslationStateProvider.tsx";
 import {WidgetGooglereviews} from "../components/WidgetGooglereviews.tsx";
+import {WidgetView} from "./view/WidgetView.tsx";
 
 type Props = {
     contract: unknown,
@@ -17,7 +18,9 @@ export default function WidgetWrapper({contract, runtime}: Props) {
 
     return <TranslationStateProvider translations={config.translations}>
         <SystemStateProvider config={config}>
-            <WidgetGooglereviews config={config} />
+            <WidgetView title={config.data.title}>
+                <WidgetGooglereviews config={config} />
+            </WidgetView>
         </SystemStateProvider>
     </TranslationStateProvider>
 }

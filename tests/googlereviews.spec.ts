@@ -1,62 +1,30 @@
 import { expect, test } from "@playwright/test";
-import type { Locator } from "@playwright/test";
 
-test.describe('Googlereviews Widget', () => {
-    let googlereviews: Locator;
+test('Google Reviews renders the business rating and reviews after Google Maps loads', async ({ page }) => {
+    await page.route(/^https:\/\/maps\.googleapis\.com\/maps\/api\/js\?/, route =>
+        route.fulfill({
+            contentType: 'text/javascript',
+            body: `
+                class PlacesService {
+                    getDetails(_request, callback) {
+                        callback({
+                            name: 'Example Business',
+                            rating: 4.5,
+                            user_ratings_total: 12,
+                            reviews: [{ author_name: 'Alex', rating: 5, text: 'Great service.' }]
+                        }, 'OK');
+                    }
+                }
+                window.google = { maps: { places: { PlacesService, PlacesServiceStatus: { OK: 'OK' } } } };
+                window.initMap();
+            `
+        })
+    );
+    await page.goto('/?reactedge_debug=eager');
 
-    test.beforeEach(async ({ page }) => {
-        await page.goto('/?reactedge_debug=eager');
-        googlereviews = page.locator('googlereviews-widget');
-        await expect(googlereviews).toBeVisible();
-    });
-
-    test('Googlereviews widget renders its configured title', async () => {
-        const title = googlereviews.locator(
-            '[data-googlereviews-title]'
-        );
-
-        await expect(title).toBeVisible();
-    });
-
-    test('Googlereviews widget renders the title colour', async () => {
-        const title = googlereviews.locator(
-            '[data-googlereviews-title]'
-        );
-
-        const colour = await title.evaluate(
-            element => getComputedStyle(element).color
-        );
-
-        expect(colour).not.toBe('rgb(0, 0, 0)');
-    });
-
-    test('Googlereviews widget renders product data', async () => {
-        const product = googlereviews.locator(
-            '[data-googlereviews-product]'
-        );
-
-        await expect(product).toBeVisible();
-
-        await expect(
-            product.getByText('SKU', { exact: true })
-        ).toBeVisible();
-
-        await expect(
-            product.getByText('Name', { exact: true })
-        ).toBeVisible();
-    });
-
-    test('Googlereviews widget loads product data from GraphQL', async () => {
-        const product = googlereviews.locator(
-            '[data-googlereviews-product]'
-        );
-
-        await expect(product).toBeVisible();
-
-        const values = product.locator('dd');
-
-        await expect(values).toHaveCount(2);
-        await expect(values.nth(0)).toHaveText(/\S+/);
-        await expect(values.nth(1)).toHaveText(/\S+/);
-    });
+    const widget = page.locator('googlereviews-widget');
+    await expect(widget.getByRole('heading', { name: 'Business Reviews' })).toBeVisible();
+    await expect(widget.getByText('Example Business', { exact: true })).toBeVisible();
+    await expect(widget.getByText('4.5 (12 reviews)', { exact: true })).toBeVisible();
+    await expect(widget.getByRole('listitem').getByText('Great service.')).toBeVisible();
 });
