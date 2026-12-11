@@ -1,9 +1,12 @@
 {
   "data": {
     "country": "gb",
-    "title": "Business Reviews"
+    "title": "Business Reviews",
+    "layout": "horizontal"
   },
   "integration": {
-    "requires": ["googleMaps"]
+    "requires": [
+      "googleMaps"
+    ]
   }
 }

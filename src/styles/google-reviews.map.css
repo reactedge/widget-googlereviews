@@ -25,13 +25,19 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-top: 6px;
+    margin: 6px 0 0;
     color: #444;
 }
 
 /* Stars */
 .re-widget-reviews__stars {
     color: #f5a623;
+}
+
+.re-widget-reviews__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
 /* Review card */
@@ -44,6 +50,7 @@
 
 /* Author */
 .re-widget-reviews__author {
+    display: block;
     font-weight: 600;
     margin-bottom: 4px;
 }

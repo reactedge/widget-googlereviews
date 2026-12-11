@@ -1,20 +1,12 @@
 import { expect, test } from "@playwright/test";
-import type { Locator } from "@playwright/test";
 
-test.describe('Googlereviews Widget', () => {
-    let googlereviews: Locator;
+test('Google Reviews shows its configured title when Google Maps fails to load', async ({ page }) => {
+    const mapsScript = /^https:\/\/maps\.googleapis\.com\/maps\/api\/js\?/;
+    await page.route(mapsScript, route => route.abort());
+    const failedRequest = page.waitForEvent('requestfailed', request => mapsScript.test(request.url()));
+    await page.goto('/?reactedge_debug=eager');
+    await failedRequest;
 
-    test.beforeEach(async ({ page }) => {
-        await page.goto('/?reactedge_debug=eager');
-        googlereviews = page.locator('googlereviews-widget');
-        await expect(googlereviews).toBeVisible();
-    });
-
-    test('Googlereviews widget renders its configured title', async () => {
-        const title = googlereviews.locator(
-            '[data-googlereviews-title]'
-        );
-
-        await expect(title).toBeVisible();
-    });
+    const title = page.locator('googlereviews-widget').getByRole('heading', { name: 'Business Reviews' });
+    await expect(title).toBeVisible();
 });

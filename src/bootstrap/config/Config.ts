@@ -1,11 +1,13 @@
 import type {WidgetActivity} from "@reactedge/framework/activity";
 import {parseConfig} from "./ConfigSchema.ts";
 import {parseRuntimeConfig} from "./ConfigSchemaRuntime.ts";
-import type {SchemaWidgetConfig} from "./ConfigSchema.ts"
+import type {ReviewLayout, SchemaWidgetConfig} from "./ConfigSchema.ts"
 import type {SchemaRuntimeConfig} from "./ConfigSchemaRuntime.ts"
 
 export interface GoogleReviewsDataConfig {
-    title: string
+    title: string;
+    layout: ReviewLayout;
+    showBusinessName: boolean;
 }
 
 /* -------------------- */
