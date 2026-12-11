@@ -2,7 +2,8 @@
   "data": {
     "country": "gb",
     "title": "Business Reviews",
-    "layout": "horizontal"
+    "layout": "horizontal",
+    "showBusinessName": false
   },
   "integration": {
     "requires": [

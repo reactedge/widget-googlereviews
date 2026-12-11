@@ -1,7 +1,7 @@
 {
   "name": "widget-googlereviews",
   "private": true,
-  "version": "0.0.1",
+  "version": "0.0.2",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -12,6 +12,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@react-google-maps/api": "^2.20.8",
     "zod": "^4.4.3"
   },
   "devDependencies": {
