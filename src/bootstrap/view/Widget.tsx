@@ -1,6 +1,6 @@
 import {WidgetRoot} from "../widget-root.tsx";
 import {createRoot} from "react-dom/client";
-import type {RuntimeWidgetOptions} from "@reactedge/public-api/WidgetOptions.ts";
+import type { WidgetOptions } from "../../../api/types/index.js";
 import {ShadowHostProvider} from "@reactedge/framework/host.ts";
 import { styles } from "../../styles/entry.ts";
 
@@ -8,7 +8,7 @@ export function Widget({
    container,
    contract,
    runtime
-}: RuntimeWidgetOptions) {
+}: WidgetOptions) {
     const hostProvider = new ShadowHostProvider(styles);
     const host = hostProvider.getMountedHost(container);
 

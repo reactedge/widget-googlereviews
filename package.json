@@ -1,12 +1,15 @@
 {
   "name": "widget-googlereviews",
   "private": true,
+  "description": "ReactEdge Google Reviews widget with a server-rendered heading and interactive browser reviews",
   "version": "0.0.3",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "build:ssr": "vite build -c vite.npm.config.ts",
+    "build:package": "node ../../packages/widget-build/shared-resources/widget-preset/packageWidget.mjs",
+    "test:package": "npm run build:package && node scripts/test-package.mjs",
     "analyze": "ANALYZE=true vite build",
     "lint": "eslint .",
     "preview": "vite preview"
