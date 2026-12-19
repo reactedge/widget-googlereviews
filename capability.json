@@ -1,7 +1,7 @@
 {
   "id": "googlereviews",
   "widget": "googlereviews",
-  "description": "Shows Google ratings and reviews in a list or carousel.",
+  "description": "Shows a business’s Google rating and customer reviews.",
   "useCases": [
     "Google Reviews displays the configured heading and business rating",
     "Google Reviews shows all reviews without navigation when no layout is specified",
