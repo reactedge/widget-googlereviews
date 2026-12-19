@@ -29,14 +29,14 @@ test.beforeEach(async ({ page }, info) => {
     );
 });
 
-test("renders the configured reviews heading and rating", async ({page}) => {
+test("Google Reviews displays the configured heading and business rating", async ({page}) => {
     await page.goto("/?reactedge_debug=eager");
     const reviews = page.locator("googlereviews-widget").first();
     await expect(reviews.locator("[data-googlereviews-title]")).toHaveText(/\S/);
     await expect(reviews.locator(".re-widget-reviews__rating")).toBeVisible();
 });
 
-test('Google Reviews shows a vertical list when layout is omitted', async ({ page }) => {
+test("Google Reviews lists reviews vertically without carousel controls when no layout is specified", async ({ page }) => {
     test.skip(test.info().project.name !== "local", "Uses the local contract and mock Google Places service");
     await page.route('**/default.json', route => route.fulfill({
         json: {
@@ -55,7 +55,7 @@ test('Google Reviews shows a vertical list when layout is omitted', async ({ pag
     await expect(widget.getByRole('button', { name: 'Next review' })).toHaveCount(0);
 });
 
-test('Google Reviews slides manually in horizontal layout and wraps at both ends', async ({ page }) => {
+test("The horizontal Google Reviews carousel supports manual navigation and wraps at both ends", async ({ page }) => {
     test.skip(test.info().project.name !== "local", "Uses the local contract and mock Google Places service");
     await page.route('**/default.json', route => route.fulfill({
         json: {
