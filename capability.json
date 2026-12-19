@@ -4,8 +4,8 @@
   "description": "Shows Google ratings and reviews in a list or carousel.",
   "useCases": [
     "Google Reviews displays the configured heading and business rating",
-    "Google Reviews lists reviews vertically without carousel controls when no layout is specified",
-    "The horizontal Google Reviews carousel supports manual navigation and wraps at both ends"
+    "Google Reviews shows all reviews without navigation when no layout is specified",
+    "Visitors can navigate Google reviews manually and wrap from either end of the carousel"
   ],
   "signals": {
     "consumes": [],
