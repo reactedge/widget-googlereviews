@@ -1,6 +1,10 @@
 import { expect, test } from "@playwright/test";
 
-test.beforeEach(async ({ page }) => {
+test.beforeEach(async ({ page }, info) => {
+    if (info.project.name !== "local") return;
+    await page.route("**/reactedge-runtime.json", route => route.fulfill({
+        json: {integrations: {googleMaps: {apiKey: "test-key", placeId: "test-place"}}},
+    }));
     await page.route(/^https:\/\/maps\.googleapis\.com\/maps\/api\/js\?/, route =>
         route.fulfill({
             contentType: 'text/javascript',
@@ -25,7 +29,15 @@ test.beforeEach(async ({ page }) => {
     );
 });
 
+test("renders the configured reviews heading and rating", async ({page}) => {
+    await page.goto("/?reactedge_debug=eager");
+    const reviews = page.locator("googlereviews-widget").first();
+    await expect(reviews.locator("[data-googlereviews-title]")).toHaveText(/\S/);
+    await expect(reviews.locator(".re-widget-reviews__rating")).toBeVisible();
+});
+
 test('Google Reviews shows a vertical list when layout is omitted', async ({ page }) => {
+    test.skip(test.info().project.name !== "local", "Uses the local contract and mock Google Places service");
     await page.route('**/default.json', route => route.fulfill({
         json: {
             data: { country: 'gb', title: 'Business Reviews' },
@@ -44,6 +56,7 @@ test('Google Reviews shows a vertical list when layout is omitted', async ({ pag
 });
 
 test('Google Reviews slides manually in horizontal layout and wraps at both ends', async ({ page }) => {
+    test.skip(test.info().project.name !== "local", "Uses the local contract and mock Google Places service");
     await page.route('**/default.json', route => route.fulfill({
         json: {
             data: { country: 'gb', title: 'Business Reviews', layout: 'horizontal', showBusinessName: false },
