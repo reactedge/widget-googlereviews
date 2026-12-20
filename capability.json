@@ -1,7 +1,19 @@
 {
   "id": "googlereviews",
   "widget": "googlereviews",
-  "description": "",
+  "description": "Display a business's Google rating and customer reviews in a configurable vertical list or horizontal carousel.",
+  "useCases": [
+    "Display the heading defined in the contract.",
+    "Retrieve reviews for the business identified by the Google Place ID supplied through the runtime integration.",
+    "Display the business name by default unless explicitly disabled in the contract.",
+    "Display the overall business rating and total number of reviews returned by Google.",
+    "Display the author's name, star rating and a preview of the review text for each available review.",
+    "Display reviews in a vertical list when the layout preference is vertical or unspecified in the contract.",
+    "Display reviews in a horizontal carousel when the layout preference is horizontal in the contract.",
+    "Allow visitors to navigate to the next review in carousel mode.",
+    "Allow visitors to navigate to the previous review in carousel mode.",
+    "Indicate the current review position and the number of available reviews when navigating the carousel."
+  ],
   "signals": {
     "consumes": [],
     "emits": []

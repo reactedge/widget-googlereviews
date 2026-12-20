@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
-import { LoadScript } from "@react-google-maps/api";
+import { LoadScript, type Libraries } from "@react-google-maps/api";
 import {useSystemState} from "../state/System/useSystemState.ts";
 import type {WidgetConfig} from "../bootstrap/config/Config.ts";
 import { ReviewContent, type PlacesData } from "./WidgetGooglereviews/ReviewContent.tsx";
+
+const libraries: Libraries = ["places"];
 
 type Props = {
     config: WidgetConfig;
@@ -62,7 +64,7 @@ export const WidgetGooglereviews = ({ config }: Props) => {
     return (
         <LoadScript
             googleMapsApiKey={googleMapsApiKey}
-            libraries={["places"]}
+            libraries={libraries}
             onLoad={() => setMapsLoaded(true)}
         >
             {data && <ReviewContent data={data} layout={layout} showBusinessName={showBusinessName} />}
