@@ -2,7 +2,7 @@
   "name": "widget-googlereviews",
   "private": true,
   "description": "ReactEdge Google Reviews widget with a server-rendered heading and interactive browser reviews",
-  "version": "0.0.3",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
