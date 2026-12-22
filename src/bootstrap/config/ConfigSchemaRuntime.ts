@@ -3,8 +3,8 @@ import { z } from 'zod';
 export const SchemaRuntimeConfig = z.object({
     integrations: z.object({
         googleMaps: z.object({
-            apiKey: z.string(),
-            placeId: z.string()
+            apiKey: z.string().trim().min(1),
+            placeId: z.string().trim().min(1)
         })
     })
 });

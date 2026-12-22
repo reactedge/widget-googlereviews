@@ -17,7 +17,7 @@ export const WidgetConfigSchema = z.object({
         showBusinessName: z.boolean().default(true)
     }),
     integration: z.object({
-        requires: z.array(z.literal('googleMaps'))
+        requires: z.array(z.literal('googleMaps')).length(1)
     }),
     translations: TranslationsSchema
         .optional()
